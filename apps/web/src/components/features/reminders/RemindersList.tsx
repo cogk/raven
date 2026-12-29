@@ -121,7 +121,7 @@ function reminderRowToMessage(r: ReminderRow): Message {
     return { ...base, message_type: "Text", text: r.message_text ?? "" }
 }
 
-/** One plain-text line describing the reminder's message, for the delete confirmation. */
+/** Plain-text preview of the reminder's message for the delete confirmation. */
 const messagePreview = (r: ReminderRow): string => {
     if (r.message_type === "Image") return `📷 ${_("Sent a photo")}`
     if (r.message_type === "Voice") return `🎤 ${_("Voice note")}`
@@ -583,7 +583,7 @@ const RemindersList = ({ searchQuery, channel, mode, onSelect, selectedID, selec
             />
 
             <AlertDialog open={confirmOpen} onOpenChange={(next) => !next && setConfirmOpen(false)}>
-                <AlertDialogContent>
+                <AlertDialogContent className="grid-cols-1">
                     <AlertDialogHeader>
                         <AlertDialogTitle>{_("Delete reminder?")}</AlertDialogTitle>
                         <AlertDialogDescription>
@@ -592,13 +592,13 @@ const RemindersList = ({ searchQuery, channel, mode, onSelect, selectedID, selec
                     </AlertDialogHeader>
 
                     {confirmTarget && (
-                        <div className="rounded border border-outline-gray-2 px-2.5 py-2">
+                        <div className="rounded border border-outline-gray-2 px-2.5 py-2 wrap-anywhere">
                             {/* The message the reminder points at, then the note if there is one. */}
-                            <div className="truncate text-p-sm text-ink-gray-8">
+                            <div className="line-clamp-3 text-p-sm text-ink-gray-8">
                                 {messagePreview(confirmTarget)}
                             </div>
                             {confirmTarget.description && (
-                                <div className="mt-0.5 truncate text-p-sm text-ink-gray-7">
+                                <div className="mt-0.5 line-clamp-2 text-p-sm text-ink-gray-7">
                                     {confirmTarget.description}
                                 </div>
                             )}
